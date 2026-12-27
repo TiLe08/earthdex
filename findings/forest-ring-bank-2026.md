@@ -27,13 +27,13 @@ discovered_date: "2026-12-27"
 viewer: data-plot
 
 images:
-  cutout: "findings/assets/forest-ring-bank-2026/drawing.webp"
-  cutout_label: "Drawing from averaged lidar heights, not a photo"
+  cutout: null
+  cutout_label: null
   before: null
   before_label: null
   after: null
   after_label: null
-  width_m: 155
+  width_m: null
   figure: null
   figure_caption: null
 
@@ -106,7 +106,7 @@ We made our own ground maps and looked through 388 strips (about 3,150 km²) by 
 ## Results
 The bank stands a median of 0.7 m above the inner floor and is low or missing on the lower side. The lowest raw laser points show it in about 10 of 16 directions. The spot is under forest in the usable Landsat pictures from 1984 to 2004 and in recent Sentinel-2 pictures.
 
-The drawing uses only the two averaged height profiles in the plot, so it looks smoother and more regular than the real bank. The real lidar picture is left out. In our test, even a cropped, blurred and turned copy could be traced back to the exact spot in the open data.
+The real lidar picture is left out. In our test, even a cropped, blurred and turned copy could be traced back to the exact spot in the open data.
 
 ## Discussion
 This is a candidate by shape only. An old pond rim, sunken ground, or a clearing bulldozed before 1984 could look similar. A computer count found 2,872 ring-like spots in 746 strips and ranked this one 585th, so the numbers alone do not single it out. The search and measurements were done with AI (Claude), and a second AI (Gemini) that saw the picture also called it unproven. A visit by a qualified archaeologist, with permission, would settle it. Please do not try to find, visit or dig at the place.
