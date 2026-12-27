@@ -21,7 +21,7 @@ vouched_by: null
 location: withheld
 region: "Brazilian Amazon"
 
-discoverer: "Tim (@TiLe08)"
+discoverer: "Tim Lehmann (@TiLe08)"
 discovered_date: "2026-12-27"
 
 viewer: data-plot
@@ -72,8 +72,8 @@ reproduce:
 
 credit:
   observed_by: "EBA project, INPE (lidar)"
-  measured_by: "Claude (AI), working for Tim"
-  found_by: "Claude (AI), working for Tim"
+  measured_by: "Claude (AI), working for Tim Lehmann"
+  found_by: "Claude (AI), working for Tim Lehmann"
 
 data:
   source: "EBA airborne lidar, INPE; Landsat, USGS/NASA; Copernicus Sentinel-2"
