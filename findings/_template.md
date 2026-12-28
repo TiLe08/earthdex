@@ -36,10 +36,12 @@ discovered_date: "YYYY-MM-DD"
 #   satellite-cutout -> image only (images.cutout, or coords if the location is public)
 #   earth-map        -> footprints and points on a world map (viewer_data.earth_map, public locations only)
 #   figure           -> your own compressed figure (images.figure)
+#   sketch           -> illustration drawn by the site (withheld locations only, see `sketch` below)
+# Withheld locations can use data-plot or sketch. With data-plot, a sketch is shown beside the chart
 viewer: data-plot
 
 # Optional images, <= 150 KB each, under findings/assets/<id>/ (512x512 WebP q=82 works well)
-# If the location is withheld: crop tightly, remove landmarks, strip EXIF, and use WebP, PNG or JPEG
+# If the location is withheld: no pictures at all. Leave these null and use `sketch` below
 images:
   cutout: null             # e.g. "findings/assets/example-finding-001/cutout.webp"
   cutout_label: null       # e.g. "Lidar hillshade, 1 m"
@@ -53,6 +55,15 @@ images:
   width_m: null            # Ground width of the cutout in metres
   figure: null
   figure_caption: null
+
+# Withheld locations only: the site draws an illustration from these rounded facts.
+# Make it with `python3 scripts/protect.py sketch --help`. Shapes and settings are in scripts/sketch.json
+# sketch:
+#   shape: ring
+#   size_m: 70
+#   height_m: 0.5
+#   setting: forest
+# evidence_commitment: []  # Optional: fingerprints of private files, from `python3 scripts/protect.py seal`
 
 # Public locations only (WGS84). Leave every value null if the location is withheld
 coords:

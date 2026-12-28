@@ -52,6 +52,19 @@ class PolicyTests(unittest.TestCase):
         self.page.write_text(self.page.read_text().replace("data.csv", "new.csv"))
         self.assertEqual(self.check(), 0)
 
+    def test_commit_messages_cannot_carry_a_withheld_location(self):
+        for place, message, result in (("withheld", "Add ring at -10.12, -67.45", 1), ("withheld", "Add ring", 0),
+                                       ("public", "Add ring at -10.12, -67.45", 0)):
+            page = self.root / f"findings/{place}{result}.md"
+            page.write_text(f"---\nid: x\nlocation: {place}\n---\n")
+            self.git("add", ".")
+            self.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", message)
+            args = ["policy", "--cwd", str(self.root), "--base-ref", "HEAD~1", "--pr-author", "sample", "--max-open-prs", "0"]
+            err = io.StringIO()
+            with patch.object(sys, "argv", args), redirect_stderr(err), redirect_stdout(io.StringIO()):
+                self.assertEqual(policy.main(), result, message)
+            self.assertNotIn("67.45", err.getvalue())
+
     def test_only_maintainers_can_reveal_a_withheld_location(self):
         self.page.write_text(self.page.read_text().replace("id: demo\n", "id: demo\nlocation: withheld\n"))
         self.commit()

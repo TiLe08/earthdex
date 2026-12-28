@@ -18,16 +18,13 @@ Guardrails before squash-merging:
        tip recommending `batch_count:` if the candidates come from the same search (with a
        50 / 24h new-finding circuit breaker to catch runaway loops).
      - Newer contributors (< 5 previously merged PRs): 10 new-finding merges / 24h.
-  5. Findings without a public location wait for a maintainer, who checks the images and wording
-     for landmarks that the automatic scan cannot recognise.
-  6. Squash-merges with atomic `sha` lock (with brief retry on HTTP 409 base-branch races),
+  5. Squash-merges with atomic `sha` lock (with brief retry on HTTP 409 base-branch races),
      posts a PR comment with the live link (so GitHub emails
      the author), and calls the site's `/api/revalidate` (since GITHUB_TOKEN
      merges do not fire `on: push`).
 """
 from __future__ import annotations
 
-import base64
 import datetime as dt
 import json
 import os
@@ -40,7 +37,11 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from pathlib import Path
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_unchecked_prs import pass_is_current, rules_changed_at  # noqa: E402
 
 try:
     import certifi
@@ -216,21 +217,6 @@ def extract_affected_slugs(files: list[dict[str, Any]]) -> list[str]:
             seen.add(mf.group(1))
             finding_slugs.append(mf.group(1))
     return followup_parents + finding_slugs
-
-
-def location_is_public(repo: str, slug: str, head_sha: str, token: str) -> bool:
-    """Read the finding at the checked commit. Anything unclear counts as withheld."""
-    path = urllib.parse.quote(f"findings/{slug}.md")
-    code, data = gh_json("GET", f"/repos/{repo}/contents/{path}?ref={head_sha}", token)
-    if code != 200 or not isinstance(data, dict):
-        return False
-    try:
-        text = base64.b64decode(str(data.get("content") or "")).decode("utf-8")
-    except ValueError:
-        return False
-    parts = text.split("---", 2)
-    found = re.findall(r"^[\"']?location[\"']?[ \t]*:[ \t]*(.*?)[ \t]*(?:#.*)?$", parts[1], re.M) if len(parts) == 3 else []
-    return [v.strip("\"'").lower() for v in found] == ["public"]
 
 
 def write_github_output(values: dict[str, str]) -> None:
@@ -493,20 +479,6 @@ def process_pr(
         )
         return False, [], [], ""
 
-    withheld = [s for s in extract_affected_slugs(files) if not location_is_public(repo, s, head_sha, token)]
-    if withheld:
-        note(f"Auto-merge held for maintainer review on PR #{pr_number}: location is not public.")
-        post_pr_comment(
-            repo,
-            pr_number,
-            token,
-            f"All automated checks passed.{preview_line}\n\n"
-            "Auto-merge is held for a maintainer because the location is not public. They will check that the images "
-            "and wording do not give away a place that needs protecting.",
-            dedup_marker="Auto-merge is held",
-        )
-        return False, [], [], ""
-
     if not is_maintainer:
         if len(files) > MAX_PR_FILES:
             reason = f"PR touches {len(files)} files (auto-merge limit: {MAX_PR_FILES})"
@@ -658,14 +630,17 @@ def process_pr(
     return False, [], [], ""
 
 
-def pr_check_passed(repo: str, head_sha: str, token: str) -> bool:
-    """Return True if `head_sha` passed: our bot's commit status decides, else the latest `check` run."""
+def pr_check_passed(repo: str, head_sha: str, token: str, rules_at: dt.datetime | None) -> bool:
+    """Return True if `head_sha` passed: our bot's commit status decides, else the latest `check` run.
+
+    A pass from before `rules_at` does not count. `check-unchecked-prs` checks those PRs again.
+    """
     code, statuses = gh_json("GET", f"/repos/{repo}/commits/{head_sha}/statuses?per_page=100", token)
     if code != 200 or not isinstance(statuses, list):
         return False
     for s in statuses:  # newest first
         if s.get("context") == CHECK_STATUS_CONTEXT and (s.get("creator") or {}).get("login") == TRUSTED_STATUS_CREATOR:
-            return s.get("state") == "success"
+            return s.get("state") == "success" and pass_is_current(s.get("created_at"), rules_at)
 
     code, data = gh_json(
         "GET",
@@ -684,7 +659,11 @@ def pr_check_passed(repo: str, head_sha: str, token: str) -> bool:
         reverse=True,
     )
     latest = runs_sorted[0]
-    return latest.get("status") == "completed" and latest.get("conclusion") == "success"
+    return (
+        latest.get("status") == "completed"
+        and latest.get("conclusion") == "success"
+        and pass_is_current(latest.get("completed_at"), rules_at)
+    )
 
 
 def list_open_passing_prs_graphql(repo: str, token: str, limit: int = 50) -> list[int]:
@@ -756,6 +735,7 @@ def sweep_open_passing_prs(
     merged_count = 0
 
     pr_nums = list_open_passing_prs_graphql(repo, token, limit=50)
+    rules_at = rules_changed_at(repo, token, gh_json) if pr_nums else None
     for pr_num in pr_nums:
         if merged_count >= max_merges:
             break
@@ -763,7 +743,7 @@ def sweep_open_passing_prs(
         if pcode != 200 or not isinstance(pr, dict) or pr.get("state") != "open" or pr.get("draft"):
             continue
         head_sha = str((pr.get("head") or {}).get("sha") or "").strip()
-        if not head_sha or not pr_check_passed(repo, head_sha, token):
+        if not head_sha or not pr_check_passed(repo, head_sha, token, rules_at):
             continue
         merged, slugs, authors, msha = process_pr(
             repo, pr, head_sha, token, revalidate_secret

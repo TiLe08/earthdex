@@ -1,0 +1,171 @@
+
+Still ground outside the plain, 2 km squares not used in the correction
+still ground, east A: average of 43 squares                  0.3884              mm/yr  
+still ground, east A: usual spread of one square              8.006              mm/yr  2 standard deviations
+still ground, east B: average of 42 squares                 -0.3524              mm/yr  
+still ground, east B: usual spread of one square              6.672              mm/yr  2 standard deviations
+still ground, west: average of 52 squares                   -0.3731              mm/yr  
+still ground, west: usual spread of one square                 21.2              mm/yr  2 standard deviations
+
+Ma'bar plain
+mabar, east A, box, 12-day pairs                              123.9 +/- 12.95    mm/yr  86 pairs
+mabar, east A, middle, 12-day pairs                           252.3 +/- 16.85    mm/yr  86 pairs
+mabar, east A, box, 24-day pairs                              119.8 +/- 10.71    mm/yr  85 pairs
+mabar, east A, middle, 24-day pairs                             240 +/- 15.16    mm/yr  84 pairs
+mabar, east A, box, steady-speed check                        109.8              mm/yr  needs no following; 100% of cells
+mabar, east A, middle, steady-speed check                       230              mm/yr  needs no following; 100% of cells
+mabar, east B, box, 12-day pairs                              134.9 +/- 11.64    mm/yr  88 pairs
+mabar, east B, middle, 12-day pairs                           265.9 +/- 15.81    mm/yr  88 pairs
+mabar, east B, box, 24-day pairs                              122.4 +/- 9.868    mm/yr  83 pairs
+mabar, east B, middle, 24-day pairs                           241.6 +/- 14.76    mm/yr  82 pairs
+mabar, east B, box, steady-speed check                        108.8              mm/yr  needs no following; 100% of cells
+mabar, east B, middle, steady-speed check                     233.7              mm/yr  needs no following; 100% of cells
+mabar, west, box, 12-day pairs                                142.9 +/- 39.22    mm/yr  115 pairs
+mabar, west, middle, 12-day pairs                             260.7 +/- 38.87    mm/yr  115 pairs
+mabar, west, box, 24-day pairs                                120.8 +/- 24.49    mm/yr  106 pairs
+mabar, west, middle, 24-day pairs                             215.8 +/- 25.91    mm/yr  105 pairs
+mabar, west, box, steady-speed check                          131.4              mm/yr  needs no following; 100% of cells
+mabar, west, middle, steady-speed check                       247.7              mm/yr  needs no following; 100% of cells
+
+Small basin (middle = 1.2 km disc)
+  (east A does not cover this place)
+basin, east B, box, 12-day pairs                               19.4 +/- 16.65    mm/yr  88 pairs
+basin, east B, middle, 12-day pairs                           35.09 +/- 19.74    mm/yr  88 pairs
+basin, east B, box, 24-day pairs                              22.69 +/- 11.39    mm/yr  79 pairs
+basin, east B, middle, 24-day pairs                           37.36 +/- 12.52    mm/yr  78 pairs
+basin, east B, box, steady-speed check                        26.54              mm/yr  needs no following; 100% of cells
+basin, east B, middle, steady-speed check                     34.73              mm/yr  needs no following; 100% of cells
+basin, west, box, 12-day pairs                                33.92 +/- 47.57    mm/yr  110 pairs
+basin, west, middle, 12-day pairs                             44.82 +/- 56.15    mm/yr  109 pairs
+basin, west, box, 24-day pairs                                 20.5 +/- 29.82    mm/yr  93 pairs
+basin, west, middle, 24-day pairs                             32.45 +/- 33.88    mm/yr  86 pairs
+basin, west, box, steady-speed check                          76.78              mm/yr  needs no following; 100% of cells
+basin, west, middle, steady-speed check                       171.3              mm/yr  needs no following; 100% of cells
+
+Control farm plain
+control, east A, box, 12-day pairs                            9.862 +/- 12.36    mm/yr  86 pairs
+control, east A, middle, 12-day pairs                         17.28 +/- 14.63    mm/yr  86 pairs
+control, east A, box, 24-day pairs                            2.973 +/- 10.36    mm/yr  87 pairs
+control, east A, middle, 24-day pairs                          6.03 +/- 11.01    mm/yr  87 pairs
+control, east A, box, steady-speed check                      -2.53              mm/yr  needs no following; 100% of cells
+control, east A, middle, steady-speed check                  -6.106              mm/yr  needs no following; 100% of cells
+control, east B, box, 12-day pairs                          -0.2538 +/- 10.83    mm/yr  88 pairs
+control, east B, middle, 12-day pairs                        -2.023 +/- 10.65    mm/yr  88 pairs
+control, east B, box, 24-day pairs                            1.341 +/- 9.076    mm/yr  83 pairs
+control, east B, middle, 24-day pairs                        0.8182 +/- 9.145    mm/yr  83 pairs
+control, east B, box, steady-speed check                      2.549              mm/yr  needs no following; 100% of cells
+control, east B, middle, steady-speed check                   2.091              mm/yr  needs no following; 100% of cells
+control, west, box, 12-day pairs                              15.91 +/- 33.45    mm/yr  115 pairs
+control, west, middle, 12-day pairs                            13.7 +/- 35.21    mm/yr  115 pairs
+control, west, box, 24-day pairs                             -5.093 +/- 26.65    mm/yr  109 pairs
+control, west, middle, 24-day pairs                          -4.311 +/- 27.4     mm/yr  108 pairs
+control, west, box, steady-speed check                         51.7              mm/yr  needs no following; 100% of cells
+control, west, middle, steady-speed check                     41.59              mm/yr  needs no following; 100% of cells
+
+Made-up bowl in the control plain
+made-up bowl: true speed, box                                 89.83              mm/yr  
+made-up bowl: true speed, middle                              202.6              mm/yr  
+planted, east A, box, 12-day pairs                            99.44 +/- 12.39    mm/yr  86 pairs
+planted, east A, middle, 12-day pairs                         214.7 +/- 13.58    mm/yr  86 pairs
+planted, east A, box, 24-day pairs                            92.09 +/- 10.25    mm/yr  87 pairs
+planted, east A, middle, 24-day pairs                         205.4 +/- 11.18    mm/yr  87 pairs
+planted, east A, box, steady-speed check                      86.55              mm/yr  needs no following; 100% of cells
+planted, east A, middle, steady-speed check                   199.3              mm/yr  needs no following; 100% of cells
+planted, east B, box, 12-day pairs                            89.55 +/- 10.79    mm/yr  88 pairs
+planted, east B, middle, 12-day pairs                         201.6 +/- 11.49    mm/yr  88 pairs
+planted, east B, box, 24-day pairs                            91.16 +/- 9.176    mm/yr  83 pairs
+planted, east B, middle, 24-day pairs                         204.3 +/- 9.42     mm/yr  83 pairs
+planted, east B, box, steady-speed check                      92.41              mm/yr  needs no following; 100% of cells
+planted, east B, middle, steady-speed check                   205.5              mm/yr  needs no following; 100% of cells
+planted, west, box, 12-day pairs                              106.7 +/- 33.48    mm/yr  115 pairs
+planted, west, middle, 12-day pairs                           221.9 +/- 35.73    mm/yr  115 pairs
+planted, west, box, 24-day pairs                              80.37 +/- 29.11    mm/yr  109 pairs
+planted, west, middle, 24-day pairs                           194.9 +/- 30.03    mm/yr  109 pairs
+planted, west, box, steady-speed check                        141.5              mm/yr  needs no following; 100% of cells
+planted, west, middle, steady-speed check                       246              mm/yr  needs no following; 100% of cells
+
+How much of the answer comes from following the phase in (middle, Ma'bar)
+uncorrected phase, east A, middle, 12-day pairs               184.4              mm/yr  
+uncorrected phase, east A, middle, 24-day pairs              -48.51              mm/yr  
+12-day pairs changed by over 5 mm, east A                        15              of 86  
+uncorrected phase, east B, middle, 12-day pairs               181.3              mm/yr  
+uncorrected phase, east B, middle, 24-day pairs              -57.03              mm/yr  
+12-day pairs changed by over 5 mm, east B                        19              of 88  
+uncorrected phase, west, middle, 12-day pairs                 25.38              mm/yr  
+uncorrected phase, west, middle, 24-day pairs                 -5.36              mm/yr  
+12-day pairs changed by over 5 mm, west                          53              of 115  
+
+If nothing moves north or south: straight-down and east-west speeds
+mabar, straight down, box, 12-day pairs                       176.3 +/- 28.28    mm/yr  
+mabar, eastward, box, 12-day pairs                           -0.827 +/- 31.55    mm/yr  negative = westward
+mabar, straight down, box, 24-day pairs                         156 +/- 18.12    mm/yr  
+mabar, eastward, box, 24-day pairs                            -10.6 +/- 20.53    mm/yr  negative = westward
+mabar, straight down, middle, 12-day pairs                    335.3 +/- 28.75    mm/yr  
+mabar, eastward, middle, 12-day pairs                        -20.96 +/- 32.59    mm/yr  negative = westward
+mabar, straight down, middle, 24-day pairs                    293.2 +/- 20.11    mm/yr  
+mabar, eastward, middle, 24-day pairs                         -39.6 +/- 23.39    mm/yr  negative = westward
+basin, straight down, box, 12-day pairs                       35.14 +/- 34.57    mm/yr  
+basin, eastward, box, 12-day pairs                            9.363 +/- 38.77    mm/yr  negative = westward
+basin, straight down, box, 24-day pairs                       27.74 +/- 21.85    mm/yr  
+basin, eastward, box, 24-day pairs                           -3.601 +/- 24.61    mm/yr  negative = westward
+basin, straight down, middle, 12-day pairs                    52.04 +/- 40.83    mm/yr  
+basin, eastward, middle, 12-day pairs                         4.386 +/- 45.79    mm/yr  negative = westward
+basin, straight down, middle, 24-day pairs                    44.78 +/- 24.74    mm/yr  
+basin, eastward, middle, 24-day pairs                        -6.924 +/- 27.82    mm/yr  negative = westward
+
+Middle, year by year, cm a year
+  east A 12-day pairs   2023: 24.8 +/- 4.5   2024: 25.3 +/- 3.7   2025: 23.2 +/- 4.3   2026: 27.9 +/- 4.4
+  east A 24-day pairs   2023: 23.3 +/- 1.9   2024: 24.7 +/- 2.2   2025: 25.1 +/- 3.3   2026: 24.4 +/- 2.7
+  east B 12-day pairs   2023: 25.5 +/- 4.5   2024: 26.2 +/- 4.0   2025: 25.9 +/- 3.0   2026: 28.8 +/- 5.3
+  east B 24-day pairs   2023: 23.9 +/- 2.0   2024: 22.7 +/- 4.0   2025: 24.8 +/- 2.0   2026: 24.7 +/- 3.7
+  west   12-day pairs   2023: 21.5 +/- 16.2   2024: 26.8 +/- 11.5   2025: 25.3 +/- 9.6   2026: 32.3 +/- 13.5
+  west   24-day pairs   2023: 22.1 +/- 8.2   2024: 22.9 +/- 5.2   2025: 21.3 +/- 6.4   2026: 21.9 +/- 6.0
+
+Height change since February 2000
+copernicus_minus_nasadem: small basin, 1.2 km disc           -3.405 +/- 1.099    m  
+copernicus_minus_nasadem: Ma'bar box average                 -1.508              m  
+copernicus_minus_nasadem: Ma'bar lowest 1.2 km disc          -3.765 +/- 1.099    m  at 14.836 N, 44.316 E
+copernicus_minus_nasadem: control discs, average of 288     0.09077              m  
+copernicus_minus_nasadem: lowest disc anywhere else          -2.491              m  of 4544 overlapping discs, at 14.809 N, 44.155 E
+copernicus_minus_nasadem: highest disc anywhere else          2.165              m  at 14.670 N, 44.449 E
+copernicus_minus_nasadem: Ma'bar middle (chosen by radar)    -2.694 +/- 1.099    m  
+copernicus_minus_nasadem: match with radar speed, 430 cells   0.6826              correlation  
+copernicus_minus_srtm: small basin, 1.2 km disc              -2.647 +/- 2.169    m  
+copernicus_minus_srtm: Ma'bar box average                   -0.7426              m  
+copernicus_minus_srtm: Ma'bar lowest 1.2 km disc             -2.875 +/- 2.169    m  at 14.836 N, 44.316 E
+copernicus_minus_srtm: control discs, average of 288         0.0285              m  
+copernicus_minus_srtm: lowest disc anywhere else             -2.547              m  of 4544 overlapping discs, at 14.528 N, 44.321 E
+copernicus_minus_srtm: highest disc anywhere else             2.998              m  at 14.534 N, 44.452 E
+copernicus_minus_srtm: Ma'bar middle (chosen by radar)       -1.887 +/- 2.169    m  
+copernicus_minus_srtm: match with radar speed, 430 cells     0.6746              correlation  
+aw3d30_minus_srtm: table not here. Run 'python full.py heights' to make it.
+
+Laser: same ground, two dates, laser against laser
+laser, flat ground elsewhere: average change of 1127 repeats   0.2558              cm  
+laser, flat ground elsewhere: spread of one repeat            8.209              cm  1 standard deviation
+laser, Ma'bar middle: straight down                           32.75 +/- 1.507    cm/yr  18 repeats between 11 dates, 0.5 to 7.0 years apart
+laser, Ma'bar middle: slowest if one date is left out         32.48              cm/yr  
+laser, Ma'bar middle: fastest if one date is left out         32.98              cm/yr  
+radar at the same points: straight down, 12-day pairs         34.56              cm/yr  2023-2026
+radar at the same points: straight down, 24-day pairs         30.45              cm/yr  2023-2026
+laser, small basin: straight down                             3.209 +/- 3.211    cm/yr  6 repeats between 4 dates, 0.8 to 4.7 years apart
+laser, small basin: slowest if one date is left out             2.5              cm/yr  
+laser, small basin: fastest if one date is left out           8.807              cm/yr  
+
+Total drop since February 2000, where the laser keeps coming back
+Ma'bar spot: drop 2000 to about 2012, from height maps        2.891 +/- 1.099    m  
+Ma'bar spot: drop 2000 to last laser date (2026-01-20)        7.364 +/- 1.111    m  10 laser dates
+Ma'bar spot: laser line, speed                                34.22              cm/yr  
+Ma'bar spot: drop 2000 to the end of 2026, line carried on    7.648 +/- 1.111    m  carried on from the last date
+Ma'bar spot: the same, smallest if one date is left out       7.612              m  
+Ma'bar spot: the same, largest if one date is left out        7.667              m  
+Ma'bar spot: the same, with the partial dates added           7.449              m  adds 2024-07-24
+Ma'bar spot: the same, only the 6 dates on one line           7.845              m  
+small basin spot: drop 2000 to about 2012, from height maps    1.931 +/- 1.099    m  
+small basin spot: drop 2000 to last laser date (2025-06-23)    2.931 +/- 1.111    m  4 laser dates
+small basin spot: laser line, speed                           7.338              cm/yr  
+small basin spot: drop 2000 to the end of 2026, line carried on    3.036 +/- 1.111    m  carried on from the last date
+small basin spot: the same, smallest if one date is left out     2.97              m  
+small basin spot: the same, largest if one date is left out    3.053              m  
+
+Saved in results/

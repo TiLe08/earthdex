@@ -1,0 +1,20 @@
+{
+  "shapes": {
+    "ring": "A round bank or ditch",
+    "square": "A four-sided bank, ditch or wall line",
+    "mound": "One raised mound or platform",
+    "cluster": "A group of small mounds",
+    "line": "A road, wall or long bank",
+    "pits": "A group of pits or hollows",
+    "hull": "A wreck on the seabed or shore"
+  },
+  "settings": {
+    "forest": "Under trees",
+    "grassland": "Open grass or scrub",
+    "desert": "Sand or bare ground",
+    "farmland": "Ploughed or planted land",
+    "mountain": "Steep or rocky ground",
+    "coast": "Beach, dunes or marsh",
+    "seabed": "Under water"
+  }
+}

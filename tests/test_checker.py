@@ -94,11 +94,25 @@ class CheckerTests(unittest.TestCase):
             (dict(region=None), "`region` is required"),
             (dict(reported_to="not yet"), "`reported_to` must name"),
             (dict(viewer="earth-map", viewer_data=dict(earth_map={})), "earth-map"),
-            (dict(viewer="satellite-cutout"), "images.cutout"),
+            (dict(viewer="satellite-cutout"), "use `viewer: sketch`"),
+            (dict(viewer="sketch"), "requires field(s): sketch"),
+            (dict(images=dict(cutout="https://example.org/a")), "cannot use pictures"),
+            (dict(sketch=dict(shape="blob", size_m=70, height_m=0.5, setting="forest")), "`sketch.shape`"),
+            (dict(sketch=dict(shape="ring", size_m=67, height_m=0.5, setting="forest")), "must be rounded"),
+            (dict(sketch=dict(shape="ring", size_m=70, height_m=0.5, setting="forest", note="x")), "exactly"),
+            (dict(evidence_commitment=["abc"]), "evidence_commitment"),
+            (dict(viewer="data-plot", viewer_data=dict(plot=dict(series=[dict(label="a", points=[[i, i / 7] for i in range(30)])]))), "too detailed"),
+            (dict(viewer="data-plot", viewer_data=dict(plot=dict(series=[dict(label="a", points=[[0, 0.03], [7.3, 1.27], [20, 2.11]])]))), "too precise"),
             (dict(location_commitment="abc"), "location_commitment"),
         ]:
             self.withheld(**fields)
             self.assertFails(text)
+
+    def test_a_safe_withheld_find_passes(self):
+        self.withheld(viewer="sketch", evidence_commitment=["a" * 64], sketch=dict(shape="ring", size_m=70, height_m=0.5, setting="forest"))
+        self.assertPasses()
+        self.write("open", sketch=dict(shape="ring", size_m=70, height_m=0.5, setting="forest"))
+        self.assertFails("only for `location: withheld`")
 
     def test_leaks_in_every_file_and_never_echoed(self):
         leak = f"{LAT}, {LON}"
@@ -131,7 +145,7 @@ class CheckerTests(unittest.TestCase):
         self.withheld()
         for name, data, ok in [
             ("map.kml", "<kml/>", False), ("plan.svg", "<svg/>", False), ("t.csv", "id,Latitude\n1,\n", False),
-            ("t.csv", "distance_m,height_m\n1.25,2.50\n", True), ("a.webp", b"RIFF....WEBPVP8 data", True),
+            ("t.csv", "distance_m,height_m\n1.25,2.50\n", False), ("a.webp", b"RIFF....WEBPVP8 data", False), ("run.py", "print(1)\n", True),
             ("a.webp", b"RIFF....WEBPVP8X....EXIFdata", False), ("a.jpg", b"\xff\xd8\xff\xe1..Exif\x00\x00", False),
         ]:
             path = self.attach(name, data)
@@ -193,6 +207,13 @@ class CheckerTests(unittest.TestCase):
         self.assertGreater(len(checker.UNESCO_TERMS), 4000)
         for row in checker.UNESCO_TERMS.values():
             self.assertTrue(all(str(b) in checker.UNESCO_TERMS for b in row[1]), row)
+
+    def test_archaeology_is_withheld_unless_there_is_a_reason(self):
+        base = dict(kind="ring", topic="archaeology", unesco=["Archaeological sites"])
+        self.write("ring", **base)
+        self.assertFails("needs `location: withheld`")
+        self.write("ring", **base, location_reason="A protected site that is open to visitors")
+        self.assertPasses()
 
     def test_location_none(self):
         base = dict(kind="word-origin", topic="linguistics", unesco=["Etymology"], location="none", coords=None)

@@ -18,7 +18,9 @@ Every finding sets `location:` to one of three values.
 
 **Everything in a pull request is public straight away, including its earlier commits.** Remove coordinates before you commit, not after. If you push one by mistake, tell a maintainer, because deleting it in a later commit leaves it in the history.
 
-The checker looks for coordinates, grid references, map links, scene IDs and image metadata. It cannot recognise a landmark in an image, so a maintainer reviews every finding without a public location before it is merged.
+The checker looks for coordinates, grid references, map links, scene IDs and image metadata. Nobody reviews a finding before it is merged, and the checker cannot recognise a place name. Keeping those out is up to you.
+
+Withheld findings cannot carry pictures, data tables or precise charts, because these can be matched to open data even when cropped or blurred. [scripts/protect.py](scripts/protect.py) makes the safe versions: an illustration drawn by the site, a coarse chart, and a fingerprint of the files you keep private.
 
 ## Topics, UNESCO terms and methods
 
@@ -69,7 +71,7 @@ For public locations, the second command sends the coordinates to Wikidata, Wiki
 ## Maintainer setup
 
 - Repository variable `EARTHDEX_SITE_URL` and secret `EARTHDEX_REVALIDATE_SECRET` turn on preview links and site refreshes. Both are optional.
-- The auto-merge workflow merges passing PRs that have public locations, including from first-time contributors. All other findings wait for you.
+- The auto-merge workflow merges passing PRs, including from first-time contributors and for withheld locations. The checker blocks coordinates in withheld findings.
 - GitHub holds workflows from people who are new to GitHub. The `check-unchecked-prs` workflow checks those PRs from `main`, so they need no approval. Accounts under 7 days old can auto-merge 3 new findings a day.
 - Run the tests with `python3 -m unittest discover tests` (Python 3.11 or later).
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Check open non-draft PRs that have no check result yet on their head commit
+Check open non-draft PRs that have no check result yet on their head commit, or only a
+pass from before the rules in `scripts/` last changed
 (for example, first-time contributors with <30-day GitHub accounts held in
 GitHub's `action_required` fork-PR gate).
 
@@ -99,8 +100,29 @@ def list_open_prs(repo: str, token: str) -> list[dict[str, Any]]:
     return prs
 
 
-def commit_already_checked_or_running(repo: str, head_sha: str, token: str) -> bool:
-    """Return True if `head_sha` already has a bot commit status or any `check` check-run."""
+# A check copies the rules when it starts and can finish minutes later, so a pass needs to be this much newer.
+RULES_MARGIN = dt.timedelta(minutes=10)
+
+
+def rules_changed_at(repo: str, token: str, api=None) -> dt.datetime | None:
+    """When anything in `scripts/` last changed on main. None if GitHub does not say."""
+    code, commits = (api or gh_json)("GET", f"/repos/{repo}/commits?sha=main&path=scripts&per_page=1", token)
+    try:
+        return dt.datetime.fromisoformat(commits[0]["commit"]["committer"]["date"].replace("Z", "+00:00")) if code == 200 else None
+    except (KeyError, IndexError, TypeError, ValueError, AttributeError):
+        return None
+
+
+def pass_is_current(finished: object, rules_at: dt.datetime | None) -> bool:
+    """Whether a pass that finished at this time was made with the rules now on main."""
+    try:
+        return rules_at is not None and dt.datetime.fromisoformat(str(finished).replace("Z", "+00:00")) > rules_at + RULES_MARGIN
+    except (TypeError, ValueError):
+        return False
+
+
+def commit_already_checked_or_running(repo: str, head_sha: str, token: str, rules_at: dt.datetime | None = None) -> bool:
+    """Return True if `head_sha` failed, passed under the current rules, or is being checked now."""
     scode, statuses = gh_json("GET", f"/repos/{repo}/commits/{head_sha}/statuses?per_page=30", token)
     if scode == 200 and isinstance(statuses, list):
         for s in statuses:
@@ -110,7 +132,7 @@ def commit_already_checked_or_running(repo: str, head_sha: str, token: str) -> b
                 and str((s.get("creator") or {}).get("login") or "").lower() in TRUSTED_CREATORS
                 and s.get("state") in ("success", "failure", "error")
             ):
-                return True
+                return s["state"] != "success" or rules_at is None or pass_is_current(s.get("created_at"), rules_at)
 
     ccode, cdata = gh_json(
         "GET",
@@ -125,7 +147,11 @@ def commit_already_checked_or_running(repo: str, head_sha: str, token: str) -> b
                     continue
                 if r.get("status") in ("queued", "in_progress"):
                     return True
-                if r.get("status") == "completed" and r.get("conclusion") in ("success", "failure"):
+                if r.get("status") == "completed" and r.get("conclusion") == "failure":
+                    return True
+                if r.get("status") == "completed" and r.get("conclusion") == "success" and (
+                    rules_at is None or pass_is_current(r.get("completed_at"), rules_at)
+                ):
                     return True
     return False
 
@@ -330,6 +356,7 @@ def main() -> int:
     now = dt.datetime.now(dt.timezone.utc)
 
     prs = list_open_prs(repo, token)
+    rules_at = rules_changed_at(repo, token)
     candidates: list[dict[str, Any]] = []
     for pr in prs:
         if len(candidates) >= args.max_prs:
@@ -346,7 +373,7 @@ def main() -> int:
                     continue
             except ValueError:
                 pass
-        if commit_already_checked_or_running(repo, head_sha, token):
+        if commit_already_checked_or_running(repo, head_sha, token, rules_at):
             continue
         candidates.append(pr)
 

@@ -22,8 +22,13 @@ If the location is withheld:
 - **Give only a country or broad region.** Leave `coords` empty.
 - **Report the exact location to the heritage authority or a relevant expert first.** Put who and when in `reported_to`. Many countries require this by law, so check the local rules.
 - **Keep place names out** of the id, title, text, filenames, branch name, commit messages and PR description.
-- **Keep the place out of images.** Crop tightly and leave out roads, rivers, field edges and coastlines, because these can be matched to a basemap. A redrawn plan or an elevation profile is safer than a photo. Strip EXIF.
-- **Keep it out of code and data.** Remove coordinates, bounding boxes, tile and scene IDs, and download queries from scripts, tables, notebooks and any linked repo. Round plotted values to 2 decimals.
+- **Do not publish any real picture of the place.** That covers photos, lidar and satellite images, and plans traced from them. Cropping, blurring or turning a picture does not help, because it can still be matched to open data. The checker blocks picture files.
+- **Use an illustration.** Run `python3 scripts/protect.py sketch --shape ring --size 67 --height 0.7 --setting forest` and paste the result into the finding. The site draws a made-up picture from those rounded facts and labels it as an illustration. Use your own values, not the ones in this example. Leave `sketch` out if no shape fits.
+  - Shapes: `ring` (a round bank or ditch), `square` (a four-sided bank, ditch or wall line), `mound` (one raised mound or platform), `cluster` (a group of small mounds), `line` (a road, wall or long bank), `pits` (a group of pits or hollows), `hull` (a wreck on the seabed or shore).
+  - Settings: `forest`, `grassland`, `desert`, `farmland`, `mountain`, `coast`, `seabed`.
+- **Make charts coarse.** Run `python3 scripts/protect.py chart` on your CSV or finding. Precise profiles can be matched to open data too, so the checker blocks them, along with data tables.
+- **Keep the real files as proof.** Run `python3 scripts/protect.py seal` on them. Publish the fingerprint in `evidence_commitment`, keep the secret and the files private, and give the files to the authority you report to.
+- **Keep it out of code and data.** Remove coordinates, bounding boxes, tile and scene IDs, and download queries from scripts, tables, notebooks and any linked repo.
 - **Consider waiting.** If the region and the type of site together give it away, do not publish yet.
 - **Consult Indigenous or local communities** connected to the place, and record it in `community_contact`. If they ask you not to publish, don't.
 - **Do not visit, dig or collect without permission**, and do not suggest that readers do.
@@ -117,7 +122,7 @@ If a find shows an immediate danger to people, contact the responsible authority
 
 - **Have one script produce every number you quote**, and test it on a fresh copy.
 - **Keep raw data out of git.** Link the dataset and attach the script. For withheld finds, describe the dataset without naming the tile.
-- **Put related candidates from one search into a single entry** with `batch_count` and a CSV or JSON table. If any one of them is sensitive, the whole entry is withheld.
+- **Put related candidates from one search into a single entry** with `batch_count` and a CSV or JSON table. If any one of them is sensitive, the whole entry is withheld. Leave the table out then, and give the count and rounded ranges in the text.
 - **If it turns out to be wrong, withdraw it** with `withdrawn: true` and a dated note under `## Corrections`. Do not delete it.
 
 ## Writing the entry
@@ -133,11 +138,12 @@ If a find shows an immediate danger to people, contact the responsible authority
 
 | `viewer:` | Required fields | Allowed if not public |
 |---|---|---|
-| `data-plot` (or `graph`) | `viewer_data.plot.series[*]` with a `label` and `points` as `[x, y]` or `[x, y, yerr]` | Yes |
-| `before-after` | `images.before` and `images.after` | Yes |
-| `satellite-cutout` | `images.cutout`, or `coords` if public | Yes, with your own cutout |
+| `data-plot` (or `graph`) | `viewer_data.plot.series[*]` with a `label` and `points` as `[x, y]` or `[x, y, yerr]` | Yes, but coarse if withheld |
+| `sketch` | `sketch` with `shape`, `size_m`, `height_m` and `setting` | Withheld only |
+| `before-after` | `images.before` and `images.after` | Not if withheld |
+| `satellite-cutout` | `images.cutout`, or `coords` if public | Not if withheld |
 | `earth-map` | `viewer_data.earth_map` with `footprints` or `points` | No |
-| `figure` | `images.figure` | Yes |
+| `figure` | `images.figure` | Not if withheld |
 
 Images are at most 150 KB each and other files at most 500 KB. A 512×512 WebP at quality 82 usually fits. This command also drops EXIF:
 
@@ -150,7 +156,7 @@ python3 -c 'from PIL import Image; Image.open("raw.png").convert("RGB").resize((
 1. Turn on the pre-commit check: `git config core.hooksPath .githooks`.
 2. Copy `findings/_template.md` to `findings/<your-id>.md`. The `id` must match the filename.
 3. Run `python3 scripts/check_finding.py --offline findings/<your-id>.md` **before your first commit**.
-4. Get the finder's go-ahead, then open a pull request. Passing PRs with public locations merge automatically. All others wait for a maintainer.
+4. Get the finder's go-ahead, then open a pull request. Passing PRs merge automatically, including withheld ones, so nobody will catch a location you missed.
 
 You can edit your own entry at any time from the same GitHub account. Only a maintainer can change an entry to `public`.
 

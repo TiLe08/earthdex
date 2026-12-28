@@ -12,6 +12,7 @@ Enforces:
      follow-ups and updates to existing findings are exempt; established contributors
      (>= 5 merged PRs) get a higher open-PR cap (50 vs 10).
   5. Only maintainers may change an existing finding to `location: public`.
+  6. Commit messages for findings without a public location carry no coordinates.
 """
 from __future__ import annotations
 
@@ -32,6 +33,9 @@ try:
 except ImportError:
     print("ERROR: PyYAML is required (`pip install pyyaml`).", file=sys.stderr)
     sys.exit(2)
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # PYTHONSAFEPATH leaves this out
+import location_guard as guard  # noqa: E402
 
 try:
     import certifi
@@ -347,6 +351,14 @@ def main() -> int:
             now = finding_location(page.read_text(encoding="utf-8", errors="replace"))
             if finding_location(before) != "public" and now == "public":
                 errors.append(f"Only maintainers may change `{slug}` to `location: public`.")
+
+    slugs = {extract_finding_slug(p) or (extract_followup_key(p) or (None,))[0] for p in changed_paths} - {None}
+    pages = [Path(args.cwd) / "findings" / f"{s}.md" for s in slugs]
+    places = [finding_location(p.read_text(encoding="utf-8", errors="replace")) if p.is_file() else "" for p in pages]
+    if any(place != "public" for place in places):
+        _, messages = git_out(["log", "--format=%B", f"{args.base_ref}..HEAD"], args.cwd)
+        kinds = {kind for _, kind in guard.scan_text(messages, prose=True, place=any(p != "none" for p in places if p != "public"))}
+        errors.extend(f"A commit message looks like it contains {kind}. Open a new pull request without it." for kind in sorted(kinds))
 
     for parent_slug, f_slug in sorted(touched_existing_followups):
         fexists, fowners = base_followup_owners(args.base_ref, parent_slug, f_slug, args.cwd)

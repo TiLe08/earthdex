@@ -125,7 +125,10 @@ VIEWER_REQUIRED_FIELDS: dict[str, list[str]] = {
     "data-plot": ["plot"],
     "graph": ["plot"],
     "figure": [],
+    "sketch": ["sketch"],
 }
+PICTURE_VIEWERS = {"satellite-cutout", "before-after", "figure"}
+PICTURE_FIELDS = ("cutout", "cutouts", "figure", "before", "after")
 
 
 def finite_number(value: Any) -> bool:
@@ -234,7 +237,10 @@ def check_not_sensitive(meta: dict[str, Any], location: str) -> list[str]:
         return [f"`kind: {meta.get('kind')}` requires `location: withheld`. Remove every coordinate before pushing"]
     described = " ".join(str(meta.get(k) or "") for k in ("name", "short_description", "claim")).replace("_", " ")
     hit = guard.SENSITIVE_RE.search(described)
-    if hit and not str(meta.get("location_reason") or "").strip():
+    reason = str(meta.get("location_reason") or "").strip()
+    if location == "public" and meta.get("topic") == "archaeology" and not reason:
+        return ["`topic: archaeology` needs `location: withheld`, or a `location_reason` saying why publishing this exact location is safe"]
+    if hit and not reason:
         why = "publishing this exact location is safe" if location == "public" else "there is no place to protect"
         return [
             f"the description mentions `{hit.group(0)}`. Use `location: withheld`, or add `location_reason` saying why {why}"
@@ -266,11 +272,18 @@ def check_location(meta: dict[str, Any]) -> list[str]:
             )
         if str(meta.get("viewer") or "") == "earth-map":
             errs.append("`viewer: earth-map` cannot be used when `location: withheld`")
+        if str(meta.get("viewer") or "") in PICTURE_VIEWERS:
+            errs.append("withheld finds use `viewer: sketch` or `viewer: data-plot`, because real pictures can be matched to the place")
         commitment = meta.get("location_commitment")
         if commitment is not None and not COMMITMENT_RE.match(str(commitment)):
             errs.append("`location_commitment` must be the 64-character hash from `scripts/commit_location.py`")
-        return errs
+        seals = meta.get("evidence_commitment")
+        if seals is not None and not (isinstance(seals, list) and seals and all(COMMITMENT_RE.match(str(s)) for s in seals)):
+            errs.append("`evidence_commitment` must list the 64-character fingerprints from `scripts/protect.py seal`")
+        return errs + guard.check_sketch(meta.get("sketch"))
 
+    if meta.get("sketch") is not None:
+        errs.append("`sketch` is only for `location: withheld`. Use a real picture")
     errs += check_not_sensitive(meta, location)
     vdata = meta.get("viewer_data") if isinstance(meta.get("viewer_data"), dict) else {}
     if location == "none":
@@ -366,7 +379,7 @@ def files_of_finding(slug: str) -> list[pathlib.Path]:
 
 def check_location_leaks(paths: list[pathlib.Path], parse) -> list[str]:
     """Scan everything belonging to each withheld finding that these paths touch."""
-    to_scan: dict[pathlib.Path, None] = {}
+    to_scan: dict[pathlib.Path, bool] = {}
     for p in paths:
         path = p.resolve()
         if not path.is_file() or not path.is_relative_to(FINDINGS_DIR.resolve()):
@@ -377,10 +390,19 @@ def check_location_leaks(paths: list[pathlib.Path], parse) -> list[str]:
         page = FINDINGS_DIR / f"{slug}.md"
         meta = parse(page.resolve())[0] if page.is_file() else None
         if is_withheld(meta):
-            to_scan.update(dict.fromkeys([path, *(f.resolve() for f in files_of_finding(slug))]))
+            to_scan.update(dict.fromkeys([path, *(f.resolve() for f in files_of_finding(slug))], location_value(meta) != "none"))
     errs: list[str] = []
-    for path in to_scan:
-        errs += guard.scan_file(path, path.relative_to(REPO_ROOT.resolve()).as_posix())
+    for path, place in to_scan.items():
+        shown_as = path.relative_to(REPO_ROOT.resolve()).as_posix()
+        errs += guard.scan_file(path, shown_as, place)
+        if place and path.suffix == ".md":
+            meta = parse(path)[0] or {}
+            vdata = meta.get("viewer_data") if isinstance(meta.get("viewer_data"), dict) else {}
+            images = meta.get("images") if isinstance(meta.get("images"), dict) else {}
+            if any(images.get(k) for k in PICTURE_FIELDS) or any(vdata.get(f"{k}_image") for k in PICTURE_FIELDS) or vdata.get("cutout_images"):
+                errs.append(f"`{shown_as}`: a withheld find cannot use pictures. Leave `images` empty and use `sketch`")
+            for plot in (vdata.get("plot"), meta.get("plot")):
+                errs += [f"`{shown_as}`: {problem}" for problem in guard.check_chart(plot)]
     return errs
 
 
@@ -903,9 +925,9 @@ def main() -> int:
                 if viewer == "before-after":
                     missing += [f"images.{k}" for k in ("before", "after") if not images.get(k)]
                 if viewer == "satellite-cutout" and not images.get("cutout") and not images.get("cutouts") and (
-                    withheld or extract_coords(meta)[0] is None
+                    extract_coords(meta)[0] is None
                 ):
-                    missing.append("images.cutout" if withheld else "images.cutout or coords")
+                    missing.append("images.cutout or coords")
                 if missing:
                     hard_errors.append(
                         f"`{rel}`: `viewer: {viewer}` requires field(s): {', '.join(missing)}"

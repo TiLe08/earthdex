@@ -1,0 +1,324 @@
+line,km_from_middle,height_m
+north dome,-12.00,435.7
+north dome,-11.75,435.0
+north dome,-11.50,433.1
+north dome,-11.25,430.6
+north dome,-11.00,430.1
+north dome,-10.75,429.9
+north dome,-10.50,430.0
+north dome,-10.25,429.8
+north dome,-10.00,429.6
+north dome,-9.75,429.8
+north dome,-9.50,429.8
+north dome,-9.25,429.6
+north dome,-9.00,429.0
+north dome,-8.75,429.7
+north dome,-8.50,429.5
+north dome,-8.25,429.0
+north dome,-8.00,428.8
+north dome,-7.75,428.9
+north dome,-7.50,428.9
+north dome,-7.25,428.6
+north dome,-7.00,428.8
+north dome,-6.75,428.7
+north dome,-6.50,430.3
+north dome,-6.25,430.9
+north dome,-6.00,431.2
+north dome,-5.75,431.8
+north dome,-5.50,432.6
+north dome,-5.25,434.0
+north dome,-5.00,435.8
+north dome,-4.75,437.9
+north dome,-4.50,440.9
+north dome,-4.25,444.6
+north dome,-4.00,448.5
+north dome,-3.75,452.4
+north dome,-3.50,456.4
+north dome,-3.25,459.8
+north dome,-3.00,463.6
+north dome,-2.75,466.7
+north dome,-2.50,468.7
+north dome,-2.25,470.2
+north dome,-2.00,472.1
+north dome,-1.75,473.2
+north dome,-1.50,475.0
+north dome,-1.25,475.0
+north dome,-1.00,475.7
+north dome,-0.75,476.9
+north dome,-0.50,476.9
+north dome,-0.25,477.2
+north dome,0.00,477.8
+north dome,0.25,476.8
+north dome,0.50,476.9
+north dome,0.75,476.6
+north dome,1.00,475.6
+north dome,1.25,474.7
+north dome,1.50,474.9
+north dome,1.75,473.7
+north dome,2.00,473.5
+north dome,2.25,472.8
+north dome,2.50,471.7
+north dome,2.75,470.3
+north dome,3.00,469.3
+north dome,3.25,467.3
+north dome,3.50,465.7
+north dome,3.75,464.4
+north dome,4.00,461.7
+north dome,4.25,459.3
+north dome,4.50,456.2
+north dome,4.75,453.3
+north dome,5.00,449.6
+north dome,5.25,446.2
+north dome,5.50,442.8
+north dome,5.75,439.7
+north dome,6.00,437.0
+north dome,6.25,434.5
+north dome,6.50,432.7
+north dome,6.75,431.9
+north dome,7.00,431.3
+north dome,7.25,431.0
+north dome,7.50,430.6
+north dome,7.75,429.7
+north dome,8.00,429.6
+north dome,8.25,429.3
+north dome,8.50,428.7
+north dome,8.75,428.4
+north dome,9.00,427.8
+north dome,9.25,427.1
+north dome,9.50,426.8
+north dome,9.75,426.3
+north dome,10.00,425.6
+north dome,10.25,425.8
+north dome,10.50,425.4
+north dome,10.75,425.4
+north dome,11.00,425.3
+north dome,11.25,424.8
+north dome,11.50,424.9
+north dome,11.75,424.6
+north dome,12.00,423.8
+south-east dome,-12.00,441.4
+south-east dome,-11.75,441.1
+south-east dome,-11.50,440.6
+south-east dome,-11.25,441.0
+south-east dome,-11.00,441.2
+south-east dome,-10.75,440.9
+south-east dome,-10.50,440.5
+south-east dome,-10.25,440.6
+south-east dome,-10.00,440.1
+south-east dome,-9.75,439.9
+south-east dome,-9.50,439.6
+south-east dome,-9.25,439.6
+south-east dome,-9.00,439.9
+south-east dome,-8.75,439.6
+south-east dome,-8.50,440.1
+south-east dome,-8.25,440.1
+south-east dome,-8.00,440.2
+south-east dome,-7.75,440.2
+south-east dome,-7.50,439.8
+south-east dome,-7.25,439.0
+south-east dome,-7.00,440.8
+south-east dome,-6.75,440.6
+south-east dome,-6.50,441.3
+south-east dome,-6.25,441.2
+south-east dome,-6.00,441.1
+south-east dome,-5.75,440.7
+south-east dome,-5.50,441.0
+south-east dome,-5.25,440.5
+south-east dome,-5.00,441.5
+south-east dome,-4.75,443.1
+south-east dome,-4.50,445.3
+south-east dome,-4.25,447.6
+south-east dome,-4.00,449.8
+south-east dome,-3.75,452.2
+south-east dome,-3.50,455.1
+south-east dome,-3.25,458.1
+south-east dome,-3.00,461.5
+south-east dome,-2.75,465.5
+south-east dome,-2.50,467.6
+south-east dome,-2.25,470.7
+south-east dome,-2.00,472.8
+south-east dome,-1.75,473.4
+south-east dome,-1.50,474.6
+south-east dome,-1.25,475.2
+south-east dome,-1.00,476.1
+south-east dome,-0.75,476.6
+south-east dome,-0.50,477.0
+south-east dome,-0.25,478.4
+south-east dome,0.00,478.6
+south-east dome,0.25,477.9
+south-east dome,0.50,477.7
+south-east dome,0.75,477.0
+south-east dome,1.00,475.7
+south-east dome,1.25,474.7
+south-east dome,1.50,473.8
+south-east dome,1.75,473.5
+south-east dome,2.00,472.7
+south-east dome,2.25,471.0
+south-east dome,2.50,468.1
+south-east dome,2.75,465.8
+south-east dome,3.00,462.8
+south-east dome,3.25,459.9
+south-east dome,3.50,457.3
+south-east dome,3.75,454.5
+south-east dome,4.00,450.9
+south-east dome,4.25,447.3
+south-east dome,4.50,444.3
+south-east dome,4.75,441.8
+south-east dome,5.00,440.1
+south-east dome,5.25,439.4
+south-east dome,5.50,439.1
+south-east dome,5.75,439.0
+south-east dome,6.00,438.3
+south-east dome,6.25,438.3
+south-east dome,6.50,438.4
+south-east dome,6.75,438.7
+south-east dome,7.00,438.7
+south-east dome,7.25,438.6
+south-east dome,7.50,438.5
+south-east dome,7.75,438.3
+south-east dome,8.00,438.3
+south-east dome,8.25,438.1
+south-east dome,8.50,438.1
+south-east dome,8.75,437.8
+south-east dome,9.00,437.8
+south-east dome,9.25,437.2
+south-east dome,9.50,437.3
+south-east dome,9.75,440.0
+south-east dome,10.00,439.5
+south-east dome,10.25,439.5
+south-east dome,10.50,439.2
+south-east dome,10.75,438.4
+south-east dome,11.00,438.8
+south-east dome,11.25,438.7
+south-east dome,11.50,438.9
+south-east dome,11.75,438.5
+south-east dome,12.00,439.0
+chain of three,-16.00,452.5
+chain of three,-15.75,452.5
+chain of three,-15.50,452.7
+chain of three,-15.25,452.4
+chain of three,-15.00,452.2
+chain of three,-14.75,451.0
+chain of three,-14.50,449.4
+chain of three,-14.25,448.8
+chain of three,-14.00,449.2
+chain of three,-13.75,449.4
+chain of three,-13.50,449.1
+chain of three,-13.25,449.1
+chain of three,-13.00,448.6
+chain of three,-12.75,447.7
+chain of three,-12.50,448.9
+chain of three,-12.25,449.5
+chain of three,-12.00,450.2
+chain of three,-11.75,450.7
+chain of three,-11.50,451.2
+chain of three,-11.25,450.9
+chain of three,-11.00,450.3
+chain of three,-10.75,449.0
+chain of three,-10.50,448.9
+chain of three,-10.25,450.2
+chain of three,-10.00,451.7
+chain of three,-9.75,452.8
+chain of three,-9.50,454.7
+chain of three,-9.25,456.5
+chain of three,-9.00,458.7
+chain of three,-8.75,461.3
+chain of three,-8.50,462.8
+chain of three,-8.25,464.3
+chain of three,-8.00,465.4
+chain of three,-7.75,466.8
+chain of three,-7.50,468.5
+chain of three,-7.25,469.9
+chain of three,-7.00,471.2
+chain of three,-6.75,471.4
+chain of three,-6.50,470.9
+chain of three,-6.25,471.5
+chain of three,-6.00,472.3
+chain of three,-5.75,472.6
+chain of three,-5.50,471.5
+chain of three,-5.25,471.9
+chain of three,-5.00,471.5
+chain of three,-4.75,471.0
+chain of three,-4.50,471.0
+chain of three,-4.25,470.8
+chain of three,-4.00,470.2
+chain of three,-3.75,469.8
+chain of three,-3.50,468.8
+chain of three,-3.25,468.1
+chain of three,-3.00,467.3
+chain of three,-2.75,466.1
+chain of three,-2.50,466.3
+chain of three,-2.25,469.3
+chain of three,-2.00,471.4
+chain of three,-1.75,472.9
+chain of three,-1.50,474.5
+chain of three,-1.25,475.1
+chain of three,-1.00,476.9
+chain of three,-0.75,476.5
+chain of three,-0.50,476.3
+chain of three,-0.25,477.1
+chain of three,0.00,478.3
+chain of three,0.25,478.1
+chain of three,0.50,475.8
+chain of three,0.75,476.1
+chain of three,1.00,474.0
+chain of three,1.25,474.5
+chain of three,1.50,472.3
+chain of three,1.75,470.0
+chain of three,2.00,468.3
+chain of three,2.25,466.6
+chain of three,2.50,465.4
+chain of three,2.75,464.8
+chain of three,3.00,464.2
+chain of three,3.25,464.1
+chain of three,3.50,464.7
+chain of three,3.75,464.3
+chain of three,4.00,465.2
+chain of three,4.25,465.9
+chain of three,4.50,467.1
+chain of three,4.75,468.3
+chain of three,5.00,469.2
+chain of three,5.25,470.0
+chain of three,5.50,470.9
+chain of three,5.75,472.3
+chain of three,6.00,473.7
+chain of three,6.25,474.2
+chain of three,6.50,474.6
+chain of three,6.75,474.4
+chain of three,7.00,474.1
+chain of three,7.25,474.1
+chain of three,7.50,473.4
+chain of three,7.75,472.6
+chain of three,8.00,472.1
+chain of three,8.25,471.1
+chain of three,8.50,470.3
+chain of three,8.75,469.5
+chain of three,9.00,468.5
+chain of three,9.25,466.8
+chain of three,9.50,465.4
+chain of three,9.75,463.3
+chain of three,10.00,463.0
+chain of three,10.25,461.4
+chain of three,10.50,459.0
+chain of three,10.75,456.9
+chain of three,11.00,454.7
+chain of three,11.25,452.4
+chain of three,11.50,450.0
+chain of three,11.75,447.5
+chain of three,12.00,445.9
+chain of three,12.25,444.5
+chain of three,12.50,443.1
+chain of three,12.75,441.7
+chain of three,13.00,440.2
+chain of three,13.25,438.8
+chain of three,13.50,437.3
+chain of three,13.75,436.3
+chain of three,14.00,436.1
+chain of three,14.25,435.7
+chain of three,14.50,434.9
+chain of three,14.75,435.2
+chain of three,15.00,435.0
+chain of three,15.25,434.5
+chain of three,15.50,434.2
+chain of three,15.75,433.6
+chain of three,16.00,432.8

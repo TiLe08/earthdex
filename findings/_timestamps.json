@@ -16,9 +16,25 @@
       "at": "2026-12-26T21:59:54Z",
       "sha": "bf38925"
     },
+    "cyclone-island-yemen-2026": {
+      "at": "2026-12-28T12:28:09Z",
+      "sha": "6dfc757"
+    },
     "helene-ashe-county-landslides-2024": {
       "at": "2026-12-24T20:56:55Z",
       "sha": "ef88846"
+    },
+    "karumba-dawn-waves-2026": {
+      "at": "2026-12-28T16:47:19Z",
+      "sha": "59b9596"
+    },
+    "libya-smooth-domes-2026": {
+      "at": "2026-12-28T09:11:14Z",
+      "sha": "0fe7418"
+    },
+    "mabar-plain-sinking-2026": {
+      "at": "2026-12-28T10:09:32Z",
+      "sha": "2319f3b"
     },
     "mongolia-coal-pit-heat-2024-2026": {
       "at": "2026-12-26T21:59:59Z",
@@ -52,6 +68,10 @@
     "16": "/cape-roget-sea-ice-breakup-2026",
     "17": "/mongolia-coal-pit-heat-2024-2026",
     "18": "/atlantic-oil-slick-source-2015-2026",
-    "19": "/northern-mali-ring-2026"
+    "19": "/northern-mali-ring-2026",
+    "21": "/libya-smooth-domes-2026",
+    "22": "/mabar-plain-sinking-2026",
+    "23": "/cyclone-island-yemen-2026",
+    "24": "/karumba-dawn-waves-2026"
   }
 }

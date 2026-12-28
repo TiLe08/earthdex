@@ -1,0 +1,55 @@
+$ python measure_domes.py
+
+Middle value, with the lowest and highest over all plain fits
+dome         height m             long width km        short width km       side slope deg     km to volcano
+north        50.6 (50.5 to 51.6)  8.7 (8.6 to 8.7)     8.1 (8.1 to 8.2)     0.66 (0.65 to 0.66)46
+south-east   37.2 (37.1 to 37.6)  6.6 (6.6 to 6.6)     4.2 (4.1 to 4.3)     0.70 (0.69 to 0.70)83
+chain east   35.6 (35.3 to 36.9)  joined               joined               joined             60
+chain middle 35.5 (35.4 to 36.5)  joined               joined               joined             60
+chain west   26.3 (26.2 to 26.9)  joined               joined               joined             61
+
+Levels in metres above the sea, Copernicus map only (the other two maps have a different zero level)
+dome         top       plain underneath
+north        477.4     426.8 (425.7 to 426.9)
+south-east   478.2     441.0 (440.6 to 441.1)
+chain east   474.6     439.0 (437.6 to 439.2)
+chain middle 478.3     442.8 (441.8 to 442.9)
+chain west   472.6     446.3 (445.7 to 446.4)
+The five tops lie within 5.7 m of each other; the plain under them differs by 19 m.
+north: 99 (99 to 99)% of the side is gentler than 1 degree; steepest hundredth 0.99 (0.99 to 0.99) degrees or more
+south-east: 100 (100 to 100)% of the side is gentler than 1 degree; steepest hundredth 0.98 (0.98 to 0.98) degrees or more
+chain, copernicus (saved grid): ground more than 10 m above the plain is 21.7 km long, direction 63 degrees from north, holds all three tops: yes
+chain, copernicus (saved grid): ground more than 13 m above the plain is 20.9 km long, direction 65 degrees from north, holds all three tops: yes
+chain, copernicus (saved grid): ground more than 16 m above the plain is 20.2 km long, direction 67 degrees from north, holds all three tops: yes
+Not counted as a dome: the wider rise 11 km from the volcano. Its top is at 477 m, close to the five.
+
+$ python measure_domes.py --full
+
+Middle value, with the lowest and highest over all plain fits and height maps
+dome         height m             long width km        short width km       side slope deg     km to volcano
+north        50.8 (49.9 to 51.9)  8.6 (8.6 to 8.7)     8.0 (7.9 to 8.1)     0.66 (0.59 to 0.67)46
+south-east   37.5 (37.1 to 38.8)  6.6 (6.5 to 6.6)     4.1 (4.1 to 4.3)     0.71 (0.70 to 0.73)83
+chain east   35.8 (34.1 to 37.5)  joined               joined               joined             60
+chain middle 36.0 (35.3 to 37.1)  joined               joined               joined             60
+chain west   26.8 (26.1 to 27.4)  joined               joined               joined             61
+
+Levels in metres above the sea, Copernicus map only (the other two maps have a different zero level)
+dome         top       plain underneath
+north        477.6     426.9 (425.8 to 427.0)
+south-east   478.4     440.9 (440.5 to 441.0)
+chain east   474.6     439.0 (437.6 to 439.2)
+chain middle 478.3     442.8 (441.8 to 442.9)
+chain west   472.7     446.4 (445.8 to 446.5)
+The five tops lie within 5.7 m of each other; the plain under them differs by 19 m.
+north: 98 (98 to 98)% of the side is gentler than 1 degree; steepest hundredth 1.03 (1.03 to 1.03) degrees or more
+south-east: 96 (96 to 97)% of the side is gentler than 1 degree; steepest hundredth 1.07 (1.07 to 1.08) degrees or more
+chain, copernicus: ground more than 10 m above the plain is 22.0 km long, direction 64 degrees from north, holds all three tops: yes
+chain, copernicus: ground more than 13 m above the plain is 21.1 km long, direction 63 degrees from north, holds all three tops: yes
+chain, copernicus: ground more than 16 m above the plain is 20.4 km long, direction 64 degrees from north, holds all three tops: yes
+chain, srtm: ground more than 10 m above the plain is 22.0 km long, direction 64 degrees from north, holds all three tops: yes
+chain, srtm: ground more than 13 m above the plain is 21.2 km long, direction 63 degrees from north, holds all three tops: yes
+chain, srtm: ground more than 16 m above the plain is 20.5 km long, direction 65 degrees from north, holds all three tops: yes
+chain, alos: ground more than 10 m above the plain is 21.8 km long, direction 64 degrees from north, holds all three tops: yes
+chain, alos: ground more than 13 m above the plain is 21.1 km long, direction 64 degrees from north, holds all three tops: yes
+chain, alos: ground more than 16 m above the plain is 20.3 km long, direction 64 degrees from north, holds all three tops: yes
+Not counted as a dome: the wider rise 11 km from the volcano. Its top is at 477 m, close to the five.

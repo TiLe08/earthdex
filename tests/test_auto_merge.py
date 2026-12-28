@@ -1,43 +1,17 @@
-import base64
 import io
 import unittest
 from contextlib import redirect_stdout
 from unittest.mock import patch
 
 from scripts import auto_merge_pr as merge
+import check_unchecked_prs as unchecked  # Found through the path that auto_merge_pr adds.
 
 
-class LocationHoldTests(unittest.TestCase):
-    def public(self, text, code=200):
-        data = {"content": base64.b64encode(text.encode()).decode()}
-        with patch.object(merge, "gh_json", return_value=(code, data)):
-            return merge.location_is_public("o/r", "demo", "sha", "token")
-
-    def test_only_a_clear_public_value_counts(self):
-        self.assertTrue(self.public("---\nid: demo\nlocation: public  # note\n---\n"))
-        self.assertTrue(self.public('---\nlocation: "public"\n---\n'))
-        for text in ("---\nlocation: withheld\n---\n", "---\nid: demo\n---\nlocation: public\n", "", "location: public",
-                     "---\nlocation: public\nlocation: withheld\n---\n"):
-            self.assertFalse(self.public(text), text)
-        self.assertFalse(self.public("---\nlocation: public\n---\n", code=404))
-
-    def test_withheld_pr_is_never_merged(self):
-        pr = {"number": 1, "state": "open", "user": {"login": "demo"}, "author_association": "OWNER"}
-        for name in ("findings/demo.md", "findings/assets/demo/a.webp", "findings/followups/demo/check.md"):
-            with (
-                patch.object(merge, "list_pr_files", return_value=[{"filename": name, "status": "added"}]),
-                patch.object(merge, "location_is_public", return_value=False),
-                patch.object(merge, "post_pr_comment"), patch.object(merge, "gh_json") as api,
-                redirect_stdout(io.StringIO()),
-            ):
-                self.assertFalse(merge.process_pr("o/r", pr, "sha", "token", "")[0])
-            api.assert_not_called()
-
-    def test_public_pr_merges(self):
+class MergeTests(unittest.TestCase):
+    def test_passing_pr_merges(self):
         pr = {"number": 1, "state": "open", "user": {"login": "demo"}, "author_association": "OWNER"}
         with (
             patch.object(merge, "list_pr_files", return_value=[{"filename": "findings/demo.md", "status": "added"}]),
-            patch.object(merge, "location_is_public", return_value=True),
             patch.object(merge, "post_pr_comment"),
             patch.object(merge, "gh_json", return_value=(200, {"merged": True, "sha": "a" * 40})),
             redirect_stdout(io.StringIO()),
@@ -45,15 +19,18 @@ class LocationHoldTests(unittest.TestCase):
             self.assertTrue(merge.process_pr("o/r", pr, "sha", "token", "")[0])
 
 
+RULES_AT = merge.dt.datetime(2026, 12, 23, tzinfo=merge.dt.timezone.utc)
+
+
 class CheckResultTests(unittest.TestCase):
     def passed(self, statuses, runs=(), code=200):
         def api(method, path, token, payload=None):
             return (code, statuses) if "/statuses" in path else (200, {"check_runs": list(runs)})
         with patch.object(merge, "gh_json", side_effect=api):
-            return merge.pr_check_passed("o/r", "sha", "token")
+            return merge.pr_check_passed("o/r", "sha", "token", RULES_AT)
 
-    def status(self, state, login="github-actions[bot]", context="earthdex/check-finding"):
-        return {"context": context, "state": state, "creator": {"login": login}}
+    def status(self, state, login="github-actions[bot]", context="earthdex/check-finding", at="2026-12-24T00:00:00Z"):
+        return {"context": context, "state": state, "creator": {"login": login}, "created_at": at}
 
     def test_only_our_bot_status_counts_and_newest_wins(self):
         self.assertTrue(self.passed([self.status("success"), self.status("pending")]))
@@ -68,11 +45,25 @@ class CheckResultTests(unittest.TestCase):
         self.assertFalse(self.passed([], [run], code=500))
 
 
+    def test_a_pass_from_before_the_rules_changed_is_checked_again(self):
+        run = {"id": 1, "status": "completed", "conclusion": "success"}
+        for at, current in (("2026-12-22T00:00:00Z", False), ("2026-12-23T00:05:00Z", False), ("2026-12-23T00:11:00Z", True), (None, False)):
+            for statuses, runs in (([self.status("success", at=at)], []), ([], [{**run, "completed_at": at}])):
+                self.assertEqual(self.passed(statuses, runs), current, at)
+                api = lambda method, path, token, payload=None: (200, statuses if "/statuses" in path else {"check_runs": runs})
+                with patch.object(unchecked, "gh_json", side_effect=api):
+                    self.assertEqual(unchecked.commit_already_checked_or_running("o/r", "sha", "t", RULES_AT), current, at)
+
+    def test_nothing_merges_if_the_rule_date_is_unknown(self):
+        self.assertIsNone(unchecked.rules_changed_at("o/r", "t", lambda *a: (500, {})))
+        self.assertFalse(merge.pass_is_current("2026-12-24T00:00:00Z", None))
+
+
 class NewAccountTests(unittest.TestCase):
     NEW = [{"filename": "findings/demo.md", "status": "added"}]
     UPDATE = [{"filename": "findings/demo.md", "status": "modified"}]
 
-    def merges(self, files, recent, age_days=1, location=True):
+    def merges(self, files, recent, age_days=1):
         now = merge.dt.datetime.now(merge.dt.timezone.utc)
         pr = {"number": 1, "state": "open", "user": {"login": "demo"}, "author_association": "FIRST_TIMER"}
 
@@ -84,7 +75,6 @@ class NewAccountTests(unittest.TestCase):
             return 200, {"merged": True, "sha": "a" * 40}
         with (
             patch.object(merge, "gh_json", side_effect=api), patch.object(merge, "list_pr_files", return_value=files),
-            patch.object(merge, "location_is_public", return_value=location),
             patch.object(merge, "count_author_merged_prs", return_value=0),
             patch.object(merge, "count_author_recent_new_finding_merges", return_value=0),
             patch.object(merge, "recent_merges_live", return_value=recent),
@@ -103,9 +93,6 @@ class NewAccountTests(unittest.TestCase):
         self.assertFalse(self.merges(self.NEW, None))
         self.assertFalse(self.merges(self.NEW, (3, 3), age_days=None))
         self.assertTrue(self.merges(self.NEW, (3, 3), age_days=30))
-
-    def test_withheld_location_still_waits(self):
-        self.assertFalse(self.merges(self.NEW, (0, 0), location=False))
 
     def test_live_count(self):
         now = merge.dt.datetime.now(merge.dt.timezone.utc)
